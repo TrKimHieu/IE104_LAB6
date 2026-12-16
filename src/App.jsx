@@ -74,6 +74,9 @@ export default function App() {
 
       <p>Còn {remaining} việc</p>
 
+      {visibleTasks.length === 0 ? (
+        <p>Chưa có công việc</p>
+      ) : (
       <ul>
         {visibleTasks.map((task) => (
           <li key={task.id} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -91,6 +94,7 @@ export default function App() {
           </li>
         ))}
       </ul>
+      )}
     </main>
   )
 }

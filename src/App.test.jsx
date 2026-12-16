@@ -44,3 +44,8 @@ it('lọc và xóa công việc', async () => {
   await user.click(screen.getAllByRole('button', { name: 'Xóa' })[0])
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
 })
+
+it('hiện thông báo khi chưa có công việc', async () => {
+  render(<App />)
+  expect(screen.getByText('Chưa có công việc')).toBeInTheDocument()
+})
