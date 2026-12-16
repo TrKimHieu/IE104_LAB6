@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  clearCompleted,
   countRemaining,
   createTask,
   filterTasks,
@@ -73,6 +74,9 @@ export default function App() {
       </div>
 
       <p>Còn {remaining} việc</p>
+      <button type="button" onClick={() => setTasks((current) => clearCompleted(current))}>
+        Xóa đã xong
+      </button>
 
       <ul>
         {visibleTasks.map((task) => (

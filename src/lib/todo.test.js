@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
+  clearCompleted,
   countRemaining,
   createTask,
   filterTasks,
@@ -47,6 +48,10 @@ describe('todo operations', () => {
 
   it('countRemaining đếm việc chưa xong', () => {
     expect(countRemaining(base)).toBe(1)
+  })
+
+  it('clearCompleted chỉ giữ lại việc chưa xong', () => {
+    expect(clearCompleted(base)).toEqual([{ id: '1', title: 'A', done: false }])
   })
 })
 

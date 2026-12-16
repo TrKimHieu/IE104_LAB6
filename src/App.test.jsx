@@ -44,3 +44,20 @@ it('lọc và xóa công việc', async () => {
   await user.click(screen.getAllByRole('button', { name: 'Xóa' })[0])
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
 })
+
+it('xóa các việc đã hoàn thành', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc A')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc B')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+  await user.click(screen.getByRole('checkbox', { name: 'Việc A' }))
+  await user.click(screen.getByRole('button', { name: 'Xóa đã xong' }))
+
+  expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
+  expect(screen.getByText('Việc B')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+})
