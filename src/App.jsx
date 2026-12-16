@@ -42,7 +42,7 @@ export default function App() {
 
   return (
     <main style={{ fontFamily: 'sans-serif', maxWidth: 640, margin: '40px auto', padding: 16 }}>
-      <h1>Todo App</h1>
+      <h1>Quản lý công việc</h1>
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="task-title">Tên công việc</label>
