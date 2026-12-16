@@ -11,6 +11,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@firebase/app": "^0.16.8",
+    "@firebase/crashlytics": "^0.2.1",
+    "firebase": "^13.5.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
