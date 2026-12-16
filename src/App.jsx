@@ -8,6 +8,9 @@ import {
   saveTasks,
   toggleTask,
 } from './lib/todo'
+import { FirebaseCrashlytics } from '@firebase/crashlytics/react'
+import { app } from './lib/firebase'
+import { track } from './lib/analytics'
 
 const FILTERS = [
   { key: 'all', label: 'Tất cả' },
@@ -25,14 +28,35 @@ export default function App() {
     saveTasks(tasks)
   }, [tasks])
 
+  const [crash, setCrash] = useState(false)
+  const debug = new URLSearchParams(window.location.search).get('debug') === '1'
+  if (crash) throw new Error('Lỗi thử Crashlytics')
+
+  function changeFilter(key) {
+    setFilter(key)
+    track('change_filter', { filter: key })
+  }
+
+  function handleToggle(task) {
+    if (!task.done) track('complete_task')
+    setTasks((current) => toggleTask(current, task.id))
+  }
+
+  function handleRemove(task) {
+    track('delete_task', { was_done: task.done })
+    setTasks((current) => removeTask(current, task.id))
+  }
+
   function handleSubmit(event) {
     event.preventDefault()
     try {
       const task = createTask(title)
+      track('add_task', { title_length: task.title.length })
       setTasks((current) => [...current, task])
       setTitle('')
       setError('')
     } catch (err) {
+      track('task_invalid', { reason: title.trim().length === 0 ? 'empty' : 'too_long' })
       setError(err.message)
     }
   }
@@ -42,7 +66,18 @@ export default function App() {
 
   return (
     <main style={{ fontFamily: 'sans-serif', maxWidth: 640, margin: '40px auto', padding: 16 }}>
+      {app && (
+        <FirebaseCrashlytics
+          firebaseApp={app}
+          crashlyticsOptions={{ appVersion: import.meta.env.VITE_APP_VERSION }}
+        />
+      )}
       <h1>Quản lý công việc</h1>
+      {debug && (
+        <button type="button" onClick={() => setCrash(true)}>
+          Gây lỗi thử
+        </button>
+      )}
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="task-title">Tên công việc</label>
@@ -64,7 +99,7 @@ export default function App() {
           <button
             key={item.key}
             type="button"
-            onClick={() => setFilter(item.key)}
+            onClick={() => changeFilter(item.key)}
             aria-pressed={filter === item.key}
           >
             {item.label}
@@ -84,11 +119,11 @@ export default function App() {
               <input
                 type="checkbox"
                 checked={task.done}
-                onChange={() => setTasks((current) => toggleTask(current, task.id))}
+                onChange={() => handleToggle(task)}
               />
               {task.title}
             </label>
-            <button type="button" onClick={() => setTasks((current) => removeTask(current, task.id))}>
+            <button type="button" onClick={() => handleRemove(task)}>
               Xóa
             </button>
           </li>
