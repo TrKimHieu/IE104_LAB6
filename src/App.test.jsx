@@ -61,3 +61,8 @@ it('xóa các việc đã hoàn thành', async () => {
   expect(screen.getByText('Việc B')).toBeInTheDocument()
   expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
 })
+
+it('hiện thông báo khi chưa có công việc', async () => {
+  render(<App />)
+  expect(screen.getByText('Chưa có công việc')).toBeInTheDocument()
+})
